@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Репетитор английского языка — Онлайн занятия</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Онлайн-репетитор английского языка для детей и взрослых. Яркие уроки, игры, разговорная практика и уверенность в английском." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-gradient: radial-gradient(circle at top left, #ff3cac, #784ba0 40%, #2b86c5 80%);
+      --card-bg: rgba(10, 10, 30, 0.9);
+      --accent: #ff6ad5;
+      --accent-soft: rgba(255, 106, 213, 0.15);
+      --accent-2: #2bffe0;
+      --text-main: #f9f7ff;
+      --text-muted: #b9b6d9;
+      --shadow-soft: 0 18px 35px rgba(0, 0, 0, 0.55);
+      --radius-xl: 22px;
+      --transition-fast: 0.25s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Montserrat", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      background: var(--bg-gradient) fixed;
+      min-height: 100vh;
+    }
+
+    /* FIXED NAVBAR */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      backdrop-filter: blur(16px);
+      background: linear-gradient(90deg, rgba(7, 7, 26, 0.94), rgba(17, 8, 40, 0.9));
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .logo-title {
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      color: var(--accent-2);
+    }
+
+    .logo-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      text-decoration: none;
+      color: var(--text-muted);
+      padding: 6px 10px;
+      border-radius: 999px;
+      transition: color var(--transition-fast), background var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 4px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      opacity: 0;
+      transform: scaleX(0.1);
+      transform-origin: center;
+      transition: var(--transition-fast);
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.03);
+      transform: translateY(-1px);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+
+    .nav-links a.active {
+      color: #ffffff;
+      background: var(--accent-soft);
+    }
+
+    .nav-cta {
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #050515;
+      font-weight: 600;
+      font-size: 0.85rem;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px) scale(1.02);
+      filter: brightness(1.05);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+    }
+
+    /* LAYOUT */
+    .page-wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 100px 18px 40px; /* 100px to offset fixed navbar */
+    }
+
+    section {
+      margin-bottom: 64px;
+      scroll-margin-top: 90px; /* so anchor scroll isn't under navbar */
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-xl);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -20%;
+      background: radial-gradient(circle at top right, rgba(255, 255, 255, 0.12), transparent 55%);
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--accent-2);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 3vw, 2.4rem);
+      margin: 0 0 10px;
+    }
+
+    h2 {
+      font-size: clamp(1.4rem, 2.2vw, 1.8rem);
+      margin: 0 0 12px;
+    }
+
+    p {
+      margin: 0 0 10px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.3fr);
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+
+    .badge {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .btn-main {
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #050515;
+      font-weight: 600;
+      font-size: 0.95rem;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.7);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast);
+    }
+
+    .btn-main:hover {
+      transform: translateY(-2px) scale(1.02);
+      filter: brightness(1.06);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.8);
+    }
+
+    .btn-ghost {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: transparent;
+      color: var(--text-main);
+      cursor: pointer;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background var(--transition-fast), transform var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(0, 0, 0, 0.3);
+      transform: translateY(-1px);
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    .hero-visual {
+      position: relative;
+      height: 260px;
+      border-radius: var(--radius-xl);
+      background: radial-gradient(circle at top, rgba(255, 255, 255, 0.18), rgba(8, 8, 30, 0.9)), linear-gradient(145deg, #120c32, #0b1024);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .hero-blob {
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 20%, #ff6ad5, transparent 60%);
+      filter: blur(1px);
+      opacity: 0.9;
+      left: -30px;
+      top: -60px;
+    }
+
+    .hero-blob:nth-child(2) {
+      background: radial-gradient(circle at 70% 80%, #2bffe0, transparent 60%);
+      left: auto;
+      right: -40px;
+      top: 40px;
+    }
+
+    .hero-card-inner {
+      position: relative;
+      inset: 14px;
+      border-radius: calc(var(--radius-xl) - 10px);
+      border: 1px dashed rgba(255, 255, 255, 0.45);
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 1;
+      background: radial-gradient(circle at top left, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.7));
+    }
+
+    .hero-line1 {
+      font-size: 0.9rem;
+      color: var(--accent-2);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      margin-bottom: 4px;
+    }
+
+    .hero-line2 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .hero-line3 {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .hero-tag {
+      font-size: 0.75rem;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .hero-bottom-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .hero-level {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .hero-level strong {
+      color: #ffffff;
+    }
+
+    /* SECTIONS */
+    .section-title {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-title small {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 3fr);
+      gap: 22px;
+    }
+
+    .list {
+      list-style: none;
+      padding: 0;
+      margin: 8px 0 0;
+    }
+
+    .list li {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 0.8rem;
+      background: rgba(5, 5, 20, 0.9);
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-top: 14px;
+    }
+
+    .testimonial {
+      background: rgba(4, 4, 18, 0.9);
+      border-radius: 18px;
+      padding: 14px 14px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .testimonial::before {
+      content: "\201C";
+      position: absolute;
+      font-size: 52px;
+      line-height: 0;
+      color: rgba(255, 255, 255, 0.06);
+      right: 12px;
+      top: 26px;
+    }
+
+    .testimonial p {
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+
+    .testimonial strong {
+      font-size: 0.88rem;
+    }    /* FORTUNE COOKIE BONUS */
+    .cookie-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.2fr);
+      gap: 22px;
+      align-items: center;
+    }
+
+    .cookie-text p {
+      margin-bottom: 10px;
+    }
+
+    .cookie-panel {
+      position: relative;
+      background: radial-gradient(circle at top left, rgba(255, 106, 213, 0.18), transparent 55%),
+        radial-gradient(circle at bottom right, rgba(43, 255, 224, 0.2), transparent 55%),
+        linear-gradient(145deg, rgba(7, 8, 30, 0.96), rgba(4, 5, 22, 0.98));
+      border-radius: 22px;
+      padding: 18px 18px 16px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: stretch;
+      overflow: hidden;
+      isolation: isolate;
+      animation: cookiePanelFloat 6s ease-in-out infinite;
+    }
+
+    .cookie-panel::before {
+      content: "";
+      position: absolute;
+      inset: -30%;
+      background: radial-gradient(circle at top, rgba(255, 255, 255, 0.15), transparent 55%);
+      opacity: 0.5;
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+
+    .cookie-panel::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+
+    .cookie-button {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: none;
+      background: radial-gradient(circle at top, rgba(255, 255, 255, 0.16), rgba(0, 0, 0, 0.85));
+      color: var(--text-main);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.7);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast);
+      animation: cookiePulse 2.8s ease-in-out infinite;
+      transform-origin: center;
+      z-index: 1;
+    }
+
+    .cookie-button:hover {
+      transform: translateY(-1px) scale(1.03);
+      filter: brightness(1.06);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.85);
+    }
+
+    .cookie-button.clicked {
+      animation: cookieCrack 0.4s ease-out;
+    }
+
+    .cookie-button.used {
+      animation: none;
+      opacity: 0.78;
+      cursor: default;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.6);
+    }
+
+    .cookie-button.used:hover {
+      transform: none;
+      filter: none;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.6);
+    }
+
+    .cookie-emoji {
+      font-size: 1.9rem;
+    }
+
+    .cookie-fortune {
+      margin-top: 6px;
+      padding: 11px 13px;
+      border-radius: 16px;
+      background: rgba(5, 5, 20, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      transform-origin: top;
+      transform: translateY(8px) scale(0.9);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .cookie-panel.opened .cookie-fortune {
+      animation: fortunePop 0.38s ease-out forwards;
+    }
+
+    .fortune-main {
+      margin: 0 0 4px;
+      color: #ffffff;
+    }
+
+    .fortune-bonus {
+      margin: 0;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .cookie-sparkles {
+      margin-top: 4px;
+      font-size: 1rem;
+      opacity: 0;
+      transform: translateY(6px) scale(0.9);
+      text-align: center;
+    }
+
+    .cookie-panel.opened .cookie-sparkles {
+      animation: sparklesIn 0.5s ease-out 0.15s forwards;
+    }
+
+    .cookie-hint {
+      margin: 6px 0 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    @keyframes cookiePulse {
+      0%, 100% {
+        transform: translateY(0) scale(1);
+        box-shadow: 0 12px 26px rgba(0, 0, 0, 0.7);
+      }
+      50% {
+        transform: translateY(-2px) scale(1.04);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.9);
+      }
+    }
+
+    @keyframes cookieCrack {
+      0% {
+        transform: scale(1) rotate(0deg);
+      }
+      20% {
+        transform: scale(0.95) rotate(-8deg);
+      }
+      45% {
+        transform: scale(1.02) rotate(6deg);
+      }
+      70% {
+        transform: scale(0.99) rotate(-3deg);
+      }
+      100% {
+        transform: scale(1) rotate(0deg);
+      }
+    }
+
+    50% {
+        transform: scale(0.95);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    @keyframes cookiePanelFloat {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-4px);
+      }
+    }
+
+    @keyframes fortunePop {
+      0% {
+        opacity: 0;
+        transform: translateY(12px) scale(0.9);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes sparklesIn {
+      0% {
+        opacity: 0;
+        transform: translateY(10px) scale(0.9);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @media (max-width: 840px) {
+      .cookie-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* CONTACT */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.4fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .contact-list {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 0;
+      font-size: 0.92rem;
+    }
+
+    .contact-list li {
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+    }
+
+    .contact-list span.icon {
+      width: 20px;
+      display: inline-block;
+      text-align: center;
+      font-size: 1.05rem;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 10px;
+    }
+
+    .field-group {
+      display: grid;
+      gap: 6px;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+    }
+
+    .field-group input,
+    .field-group textarea,
+    .field-group select {
+      padding: 9px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(0, 0, 0, 0.4);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+    }
+
+    .field-group textarea {
+      border-radius: 16px;
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .field-group input:focus,
+    .field-group textarea:focus,
+    .field-group select:focus {
+      border-color: var(--accent-2);
+      box-shadow: 0 0 0 1px rgba(43, 255, 224, 0.5);
+      background: rgba(0, 0, 0, 0.65);
+    }
+
+    .hint {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .footer {
+      padding: 16px 18px 26px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .footer a {
+      color: var(--accent-2);
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 840px) {
+      .hero-grid,
+      .two-col,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual {
+        order: -1;
+        height: 230px;
+      }
+
+      .nav-inner {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .nav-links {
+        order: 2;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .page-wrap {
+        padding-top: 96px;
+      }
+
+      .card {
+        padding: 22px 18px;
+      }
+
+      h1 {
+        font-size: 1.7rem;
+      }
+
+      .nav-inner {
+        padding-inline: 12px;
+      }
+
+      .nav-links {
+        gap: 6px;
+      }
+
+      .nav-links a {
+        padding-inline: 7px;
+        font-size: 0.8rem;
+      }
+
+      .nav-cta {
+        padding-inline: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="logo">
+        <div class="logo-title">ENGLISH TUTOR</div>
+        <div class="logo-sub">онлайн-уроки для детей и взрослых</div>
+      </div>
+      <nav class="nav-links" aria-label="Главная навигация">
+        <a href="#home" class="active">Главная</a>
+        <a href="#about">Обо мне</a>
+        <a href="#lessons">Уроки</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#bonus">Бонус</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+      <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});">
+        Записаться на пробный
+      </button>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <!-- HERO -->
+    <section id="home">
+      <div class="card">
+        <div class="hero-grid">
+          <div>
+            <div class="pill">Онлайн-репетитор английского</div>
+            <h1>Помогаю полюбить английский и говорить уверенно</h1>
+            <p>
+              Индивидуальные и групповые занятия для детей и взрослых. Яркие презентации, игры,
+              разговорная практика и поддержка на каждом шаге.
+            </p>
+
+            <div class="hero-badges">
+              <span class="badge">Уроки через Zoom / Meet</span>
+              <span class="badge">Уровни: от Pre-Starters до B2</span>
+              <span class="badge">Фокус на говорении и мотивации</span>
+            </div>
+
+            <div class="hero-actions">
+              <button class="btn-main" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});">
+                Записаться на бесплатное знакомство
+              </button>
+              <button class="btn-ghost" onclick="document.getElementById('lessons').scrollIntoView({behavior:'smooth'});">
+                Узнать про формат занятий
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="hero-blob"></div>
+            <div class="hero-blob"></div>
+            <div class="hero-card-inner">
+              <div>
+                <div class="hero-line1">Fun &amp; Focused English</div>
+                <div class="hero-line2">Цветные уроки, понятная грамматика и живой английский.</div>
+                <div class="hero-line3">Каждый урок — маленькое приключение, а не скучная зубрёжка.</div>
+                <div class="hero-tags">
+                  <span class="hero-tag">дети 6–12 лет</span>
+                  <span class="hero-tag">подготовка к школе</span>
+                  <span class="hero-tag">разговорный английский</span>
+                  <span class="hero-tag">поддержка ДЗ</span>
+                </div>
+              </div>
+              <div class="hero-bottom-row">
+                <div class="hero-level">Ваша цель: <strong>уверенный английский</strong></div>
+                <div class="hero-level">Моя задача: <strong>сделать путь ярким и понятным</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="card">
+        <div class="section-title">
+          <h2>Обо мне</h2>
+          <small>спокойная атмосфера, поддержка и мотивация</small>
+        </div>
+        <div class="two-col">
+          <div>
+            <p>
+              Привет! Я — онлайн-репетитор английского языка. Работаю с детьми и подростками,
+              помогаю наверстать школьную программу, заговорить и перестать бояться ошибок.
+            </p>
+            <p>
+              На уроках я много использую игры, яркие материалы и мультфильмы. Важно, чтобы
+              ребёнок <strong>понимал</strong>, зачем ему английский, и чувствовал, что у него получается.
+            </p>
+            <ul class="list">
+              <li>Подстраиваю темп под ребёнка, объясняю простым языком.</li>
+              <li>Даю структуру: что уже умеем и к чему идём дальше.</li>
+              <li>Поддерживаю родителей: короткие отчёты и рекомендации после занятий.</li>
+            </ul>
+          </div>
+          <div>
+            <p><strong>В работе использую:</strong></p>
+            <div class="chips">
+              <span class="chip">Kid's Box, Storyfun, Super Minds</span>
+              <span class="chip">Интерактивные игры (Wordwall, Genially)</span>
+              <span class="chip">Видео, мультфильмы, комиксы</span>
+              <span class="chip">Карточки, настольные и онлайн-игры</span>
+            </div>
+            <p style="margin-top: 14px;">
+              Вместе мы выстроим комфортный маршрут: от первых слов до уверенных фраз и
+              хороших оценок в школе.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LESSONS -->
+    <section id="lessons">
+      <div class="card">
+        <div class="section-title">
+          <h2>Форматы занятий</h2>
+          <small>подбираем программу под возраст и цели</small>
+        </div>
+        <div class="two-col">
+          <div>
+            <h3 style="margin-top: 0; font-size: 1rem;">Дети 6–11 лет</h3>
+            <p>
+              Весёлые уроки с играми, песнями и мультфильмами. Много говорим, двигаемся,
+              рисуем, играем в онлайн-игры.
+            </p>
+            <ul class="list">
+              <li>Подготовка к школе и помощь с ДЗ.</li>
+              <li>Развитие аудирования: слушаем живой английский.</li>
+              <li>Первые диалоги, простые истории и проекты.</li>
+            </ul>
+          </div>
+          <div>
+            <h3 style="margin-top: 0; font-size: 1rem;">Подростки и взрослые</h3>
+            <p>
+              Спокойный, поддерживающий формат: разбираем грамматику, много практикуем
+              разговорную речь.
+            </p>
+            <ul class="list">
+              <li>Школьная программа (5–9 классы).</li>
+              <li>Подготовка к экзаменам и контрольным.</li>
+              <li>Общение для путешествий и работы.</li>
+            </ul>
+          </div>
+        </div>
+        <p style="margin-top: 14px;">
+          <strong>Длительность урока:</strong> 45–60 минут. Расписание и формат обсуждаем на
+          бесплатной встрече-знакомстве.
+        </p>
+      </div>
+    </section>
+
+    <!-- BONUS FORTUNE COOKIE -->
+    <section id="bonus">
+      <div class="card">
+        <div class="section-title">
+          <h2>Fortune Cookie по-английски</h2>
+          <small>немного магии и мотивации для начала</small>
+        </div>
+        <div class="cookie-layout">
+          <div class="cookie-text">
+            <p>
+              Нажмите на печеньку удачи и получите маленькое предсказание на английском
+              и бонус к занятиям.
+            </p>
+            <p>
+              Что может попасться:
+            </p>
+            <ul class="list">
+              <li>🎉 скидка 10% на первый месяц занятий;</li>
+              <li>🎁 один бесплатный урок;</li>
+              <li>📚 полезная PDF с играми и карточками;</li>
+              <li>🌟 скидка 10% на курс / пакет занятий;</li>
+              <li>🧩 бонусные минуты к первому уроку.</li>
+            </ul>
+            <p class="cookie-hint">
+              Когда откроете свою печеньку, просто сделайте скриншот предсказания и отправьте
+              мне его в мессенджер при записи.
+            </p>
+          </div>
+          <div class="cookie-panel">
+            <button type="button" class="cookie-button">
+              <span class="cookie-emoji" aria-hidden="true">🍪</span>
+              <span class="cookie-label">Нажми, чтобы открыть предсказание</span>
+            </button>
+            <div class="cookie-sparkles" aria-hidden="true">✨ ⭐ 💫</div>
+            <div class="cookie-fortune">
+              <p class="fortune-main">✨ Your English journey starts today.</p>
+              <p class="fortune-bonus">Bonus: 10% off your first lesson.</p>
+            </div>
+            <p class="cookie-hint">Каждая печенька — только один раз для одной семьи.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section id="reviews">
+      <div class="card">
+        <div class="section-title">
+          <h2>Отзывы</h2>
+          <small>что говорят родители и ученики</small>
+        </div>
+        <div class="testimonials-grid">
+          <article class="testimonial">
+            <p>
+              «Ребёнок ждал каждый урок! Появилась уверенность, оценки в школе стали лучше,
+              а главное — пропал страх говорить по-английски.»
+            </p>
+            <strong>Марина, мама ученицы 9 лет</strong>
+          </article>
+          <article class="testimonial">
+            <p>
+              «Нравится, что уроки проходят в игровом формате. Много картинок, презентаций,
+              видео — сын вовлечён и не отвлекается.»
+            </p>
+            <strong>Ольга, мама ученика 10 лет</strong>
+          </article>
+          <article class="testimonial">
+            <p>
+              «За несколько месяцев подтянули грамматику, разобрали темы, которые были
+              непонятны в школе. Стало намного спокойнее на уроках английского.»
+            </p>
+            <strong>Елена, учащаяся 7 класса</strong>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="card">
+        <div class="section-title">
+          <h2>Связаться со мной</h2>
+          <small>ответ на сообщение обычно в течение дня</small>
+        </div>
+        <div class="contact-grid">
+          <div>
+            <p>
+              Напишите мне, и мы подберём удобное время для бесплатного короткого созвона.
+              Обсудим ваши цели и составим план занятий.
+            </p>
+            <ul class="contact-list">
+              <li><span class="icon">💬</span>Мессенджеры (WhatsApp / Telegram)</li>
+              <li><span class="icon">📧</span>Электронная почта</li>
+              <li><span class="icon">💻</span>Уроки проходят онлайн: Zoom / Google Meet</li>
+            </ul>
+            <p class="hint" style="margin-top: 10px;">
+              Здесь можно указать реальные контакты: ссылку на мессенджер, e-mail или форму
+              записи.
+            </p>
+          </div>
+          <form class="contact-form" onsubmit="event.preventDefault(); alert('Спасибо! Ваша заявка отправлена. Я свяжусь с вами как можно скорее.');">
+            <div class="field-group">
+              <label for="name">Имя</label>
+              <input id="name" name="name" type="text" placeholder="Например, Анна" required />
+            </div>
+            <div class="field-group">
+              <label for="age">Возраст ученика</label>
+              <input id="age" name="age" type="text" placeholder="Например, 10 лет" />
+            </div>
+            <div class="field-group">
+              <label for="goal">Цель занятий</label>
+              <select id="goal" name="goal">
+                <option value="school">Подтянуть школьный английский</option>
+                <option value="start">Начать с нуля</option>
+                <option value="exam">Подготовка к экзаменам</option>
+                <option value="speaking">Разговорная практика</option>
+                <option value="other">Другое</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="message">Сообщение</label>
+              <textarea id="message" name="message" placeholder="Пару слов о вашем запросе..."></textarea>
+            </div>
+            <button type="submit" class="btn-main">Отправить заявку</button>
+            <p class="hint">Я не передаю контакты третьим лицам. Все данные только для связи по поводу уроков.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+    <footer class="footer">
+    <div>
+      &copy; <span id="year"></span> Онлайн-репетитор английского языка. Все права защищены.
+      <br />
+      Дизайн можно адаптировать под ваш личный бренд и цвета.
+    </div>
+  </footer>
+
+  <!-- Звук печеньки (можно заменить файл на свой cookie-crack.mp3) -->
+  <audio id="cookieSound" preload="auto">
+    <source src="cookie-crack.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script>
+    // Текущий год в подвале
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Подсветка активного пункта меню при скролле
+    const sections = document.querySelectorAll('main section');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    function onScroll() {
+      const scrollPos = window.scrollY + 110; // с учётом высоты навигации
+      let currentId = 'home';
+
+      sections.forEach((section) => {
+        if (scrollPos >= section.offsetTop) {
+          currentId = section.id;
+        }
+      });
+
+      navLinks.forEach((link) => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+      });
+    }
+
+    window.addEventListener('scroll', onScroll);
+
+    // Fortune Cookie: печенька-предсказание с бонусом
+    function setupFortuneCookie() {
+      const panel = document.querySelector('.cookie-panel');
+      const button = panel && panel.querySelector('.cookie-button');
+      const emojiEl = panel && panel.querySelector('.cookie-emoji');
+      const mainEl = panel && panel.querySelector('.fortune-main');
+      const bonusEl = panel && panel.querySelector('.fortune-bonus');
+      const sound = document.getElementById('cookieSound');
+      if (!panel || !button || !mainEl || !bonusEl) return;
+
+      const fortunes = [
+        {
+          main: '✨ Your English journey starts today.',
+          bonus: 'Bonus: 10% off your first lesson.'
+        },
+        {
+          main: '📚 Small steps every week make big English progress.',
+          bonus: 'Bonus: free PDF pack with games and flashcards.'
+        },
+        {
+          main: '💬 One brave “hello” can change your English forever.',
+          bonus: 'Bonus: extra speaking time on your first lesson.'
+        },
+        {
+          main: '🌟 Future you speaks English with confidence.',
+          bonus: 'Bonus: 10% off your first month of lessons.'
+        },
+        {
+          main: '🚀 Your English level is ready to grow.',
+          bonus: 'Bonus: free trial lesson to start the journey.'
+        }
+      ];
+
+      const STORAGE_KEY_USED = 'englishTutorFortuneUsed';
+      const STORAGE_KEY_MAIN = 'englishTutorFortuneMain';
+      const STORAGE_KEY_BONUS = 'englishTutorFortuneBonus';
+
+      // Проверяем, был ли уже использован бонус на этом устройстве
+      const alreadyUsed = window.localStorage.getItem(STORAGE_KEY_USED) === '1';
+      if (alreadyUsed) {
+        const savedMain = window.localStorage.getItem(STORAGE_KEY_MAIN);
+        const savedBonus = window.localStorage.getItem(STORAGE_KEY_BONUS);
+        if (savedMain && savedBonus) {
+          mainEl.textContent = savedMain;
+          bonusEl.textContent = savedBonus;
+          panel.classList.add('opened');
+        }
+        button.classList.add('used');
+        const label = button.querySelector('.cookie-label');
+        if (label) label.textContent = 'Бонус уже открыт на этом устройстве';
+      }
+
+      button.addEventListener('click', function () {
+        if (window.localStorage.getItem(STORAGE_KEY_USED) === '1') {
+          alert('Бонус этой печеньки уже использовали на этом устройстве. Можно воспользоваться тем, что выпало в прошлый раз.');
+          return;
+        }
+
+        const fortune = fortunes[Math.floor(Math.random() * fortunes.length)];
+        mainEl.textContent = fortune.main;
+        bonusEl.textContent = fortune.bonus;
+
+        panel.classList.add('opened');
+
+        // небольшой эффект "разламывания" печеньки
+        button.classList.remove('clicked');
+        void button.offsetWidth; // перезапуск анимации
+        button.classList.add('clicked');
+        if (emojiEl) {
+          emojiEl.textContent = '💥';
+          setTimeout(() => {
+            emojiEl.textContent = '🍪';
+          }, 350);
+        }
+
+        if (sound && sound.play) {
+          try { sound.currentTime = 0; sound.play(); } catch (e) {}
+        }
+
+        // помечаем, что бонус использован на этом устройстве
+        window.localStorage.setItem(STORAGE_KEY_USED, '1');
+        window.localStorage.setItem(STORAGE_KEY_MAIN, fortune.main);
+        window.localStorage.setItem(STORAGE_KEY_BONUS, fortune.bonus);
+
+        button.classList.add('used');
+        const label = button.querySelector('.cookie-label');
+        if (label) label.textContent = 'Бонус открыт!';
+      });
+    }
+    setupFortuneCookie();
+  </script>
+</body>
+</html>
